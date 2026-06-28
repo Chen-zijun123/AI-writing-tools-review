@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈子君的AI写作竞品报告</title>
+<style>
+  :root {
+    --bg: #0a0a14;
+    --bg-card: #111122;
+    --bg-card-hover: #181830;
+    --border: #1e1e3a;
+    --primary: #7c5cfc;
+    --primary-glow: #7c5cfc66;
+    --accent: #00d4ff;
+    --text: #e0e0f0;
+    --text-muted: #8888aa;
+    --gradient: linear-gradient(135deg, #7c5cfc, #4a90d9, #00d4ff);
+    --gradient-subtle: linear-gradient(135deg, #7c5cfc22, #00d4ff22);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, #7c5cfc0d 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, #00d4ff08 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, #4a90d906 0%, transparent 70%);
+  }
+
+  /* ---- Header ---- */
+  .header {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 2px;
+    background: var(--gradient);
+    border-radius: 1px;
+  }
+  .header h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+  .header .subtitle {
+    color: var(--text-muted);
+    font-size: 16px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  .header .badge-row {
+    margin-top: 20px;
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+  .header .badge {
+    background: var(--gradient-subtle);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* ---- Section ---- */
+  .section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+  }
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    position: relative;
+    padding-left: 16px;
+  }
+  .section-title::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 4px; bottom: 4px;
+    width: 4px;
+    background: var(--gradient);
+    border-radius: 2px;
+  }
+
+  /* ---- Comparison Table ---- */
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+  .table-wrapper::-webkit-scrollbar { height: 6px; }
+  .table-wrapper::-webkit-scrollbar-track { background: transparent; }
+  .table-wrapper::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  table {
+    width: 100%; min-width: 1100px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    background: #0d0d24;
+    padding: 16px 14px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+  }
+  thead th:first-child {
+    color: var(--accent);
+    min-width: 100px;
+  }
+  tbody td {
+    padding: 14px;
+    border-bottom: 1px solid #1a1a30;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody tr { transition: background 0.25s; }
+  tbody tr:hover { background: #1a1a35; }
+  tbody td:first-child {
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--gradient-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 12px;
+    margin: 2px 3px;
+    color: #c0c0e0;
+  }
+
+  /* ---- Detail Cards ---- */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gradient);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: #7c5cfc44;
+    box-shadow: 0 12px 40px #7c5cfc18, 0 0 80px #7c5cfc08;
+    background: var(--bg-card-hover);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--gradient-subtle);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+  .card-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-section {
+    margin-bottom: 16px;
+  }
+  .card-section:last-child { margin-bottom: 0; }
+  .card-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .card-list {
+    list-style: none;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .card-list li {
+    background: #1a1a30;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #c8c8e8;
+    transition: all 0.2s;
+  }
+  .card-list li:hover {
+    background: #7c5cfc22;
+    color: #fff;
+  }
+
+  .pros-cons {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .pros-cons .pro, .pros-cons .con {
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .pros-cons .pro { background: #00d4ff0a; border: 1px solid #00d4ff22; }
+  .pros-cons .pro .label { color: #00d4ff; font-weight: 700; margin-bottom: 4px; }
+  .pros-cons .con { background: #ff4d6a0a; border: 1px solid #ff4d6a22; }
+  .pros-cons .con .label { color: #ff4d6a; font-weight: 700; margin-bottom: 4px; }
+
+  .card-scenario {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+
+  /* ---- Footer ---- */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .header { padding: 50px 16px 36px; }
+    .pros-cons { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== Header ====== -->
+<header class="header">
+  <h1>AI Writing Tools 2025 竞品横评</h1>
+  <p class="subtitle">5 款主流 AI 写作工具全方位对比</p>
+  <div class="badge-row">
+    <span class="badge">Notion AI</span>
+    <span class="badge">Jasper</span>
+    <span class="badge">Copy.ai</span>
+    <span class="badge">Writesonic</span>
+    <span class="badge">Grammarly</span>
+  </div>
+</header>
+
+<!-- ====== 对比表格 ====== -->
+<section class="section">
+  <h2 class="section-title">总览对比表</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th>Notion AI</th>
+          <th>Jasper</th>
+          <th>Copy.ai</th>
+          <th>Writesonic</th>
+          <th>Grammarly</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>产品定位</td>
+          <td>工作空间内 AI 助手</td>
+          <td>营销内容 AI 平台</td>
+          <td>GTM 工作流自动化</td>
+          <td>AI 内容 + SEO + GEO</td>
+          <td>AI 英语写作助手</td>
+        </tr>
+        <tr>
+          <td>核心功能</td>
+          <td>
+            <span class="tag">AI 代理</span>
+            <span class="tag">企业搜索</span>
+            <span class="tag">会议速记</span>
+            <span class="tag">多模型切换</span>
+            <span class="tag">自定义工作流</span>
+          </td>
+          <td>
+            <span class="tag">品牌声音</span>
+            <span class="tag">100+ 营销代理</span>
+            <span class="tag">Campaign 工作流</span>
+            <span class="tag">SEO 集成</span>
+            <span class="tag">知识库</span>
+          </td>
+          <td>
+            <span class="tag">AI Workflow</span>
+            <span class="tag">AI 对话</span>
+            <span class="tag">品牌声音</span>
+            <span class="tag">Infobase</span>
+            <span class="tag">20+ 集成</span>
+          </td>
+          <td>
+            <span class="tag">文章生成 6.0</span>
+            <span class="tag">Chatsonic</span>
+            <span class="tag">GEO 追踪</span>
+            <span class="tag">SEO 套件</span>
+            <span class="tag">100+ 模板</span>
+          </td>
+          <td>
+            <span class="tag">语法检查</span>
+            <span class="tag">语气调整</span>
+            <span class="tag">全句重写</span>
+            <span class="tag">抄袭检测</span>
+            <span class="tag">GrammarlyGO</span>
+          </td>
+        </tr>
+        <tr>
+          <td>起步价格</td>
+          <td>免费（20 次 AI 响应）</td>
+          <td>$49/月</td>
+          <td>免费（2,000 词/月）</td>
+          <td>免费（10,000 词/月）</td>
+          <td>免费（100 次 AI 提示/月）</td>
+        </tr>
+        <tr>
+          <td>付费入门</td>
+          <td>$18/月/用户 (Business)</td>
+          <td>$49/月 (Creator)</td>
+          <td>$49/月 (Starter)</td>
+          <td>$16/月 (Individual)</td>
+          <td>$12/月 (Pro)</td>
+        </tr>
+        <tr>
+          <td>目标用户</td>
+          <td>团队 / 知识工作者</td>
+          <td>营销团队 / 代理商</td>
+          <td>企业销售 / 市场运营</td>
+          <td>SEO 团队 / 博主</td>
+          <td>英语写作者 / 学生</td>
+        </tr>
+        <tr>
+          <td>典型场景</td>
+          <td>知识管理、会议整理</td>
+          <td>广告文案、品牌内容</td>
+          <td>销售自动化、邮件外发</td>
+          <td>SEO 博客、GEO 优化</td>
+          <td>论文润色、商务邮件</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====== 详情卡片 ====== -->
+<section class="section">
+  <h2 class="section-title">产品详情</h2>
+  <div class="cards-grid">
+
+    <!-- Card 1: Notion AI -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📝</div>
+        <div class="card-name">Notion AI</div>
+      </div>
+      <p class="card-desc">集成在 Notion 工作空间中的 AI 助手，支持笔记、文档、数据库与 AI 代理自动化。</p>
+
+      <div class="card-section">
+        <div class="card-label">核心功能</div>
+        <ul class="card-list">
+          <li>自主 AI 代理</li><li>企业搜索</li><li>AI 会议速记</li><li>多模型切换</li><li>自定义代理工作流</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">定价方案</div>
+        <ul class="card-list">
+          <li>免费版：20 次 AI 响应</li><li>Plus：$10/月</li><li>Business：$18/月/用户</li><li>Enterprise：自定义</li><li>代理积分：$10/1,000 积分</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">目标用户</div>
+        <p class="card-scenario">团队协作用户、知识工作者、项目管理团队</p>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">优缺点</div>
+        <div class="pros-cons">
+          <div class="pro">
+            <div class="label">✓ 优点</div>
+            <div>与工作空间深度集成，减少工具切换</div>
+            <div>自定义代理可真正节省时间</div>
+          </div>
+          <div class="con">
+            <div class="label">✗ 缺点</div>
+            <div>高级功能学习曲线陡</div>
+            <div>大型数据库性能问题</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">适用场景</div>
+        <p class="card-scenario">团队知识管理、会议记录整理、重复性工作自动化、跨工具信息检索</p>
+      </div>
+    </div>
+
+    <!-- Card 2: Jasper -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔥</div>
+        <div class="card-name">Jasper</div>
+      </div>
+      <p class="card-desc">面向营销团队的 AI 内容平台，专注于品牌一致性和高质量营销文案生成。</p>
+
+      <div class="card-section">
+        <div class="card-label">核心功能</div>
+        <ul class="card-list">
+          <li>品牌声音训练</li><li>100+ 营销 AI 代理</li><li>Campaign 工作流</li><li>SEO 集成</li><li>知识库防幻觉</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">定价方案</div>
+        <ul class="card-list">
+          <li>Creator：$49/月</li><li>Pro：$69/月</li><li>Business：定制价格</li><li>7 天免费试用</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">目标用户</div>
+        <p class="card-scenario">3 人以上营销团队、内容代理商、B2B 品牌营销部门</p>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">优缺点</div>
+        <div class="pros-cons">
+          <div class="pro">
+            <div class="label">✓ 优点</div>
+            <div>品牌一致性行业领先</div>
+            <div>营销场景深度优化</div>
+          </div>
+          <div class="con">
+            <div class="label">✗ 缺点</div>
+            <div>长文质量不稳定</div>
+            <div>定价偏高</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">适用场景</div>
+        <p class="card-scenario">品牌广告文案、多平台营销内容、SEO 博客系列、电商产品描述</p>
+      </div>
+    </div>
+
+    <!-- Card 3: Copy.ai -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-name">Copy.ai</div>
+      </div>
+      <p class="card-desc">GTM 工作流自动化平台，面向企业销售与营销团队的任务自动化引擎。</p>
+
+      <div class="card-section">
+        <div class="card-label">核心功能</div>
+        <ul class="card-list">
+          <li>多步骤 AI Workflow</li><li>AI 对话生成</li><li>品牌声音训练</li><li>Infobase 知识库</li><li>20+ 技术集成</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">定价方案</div>
+        <ul class="card-list">
+          <li>Free：$0（2,000 词/月）</li><li>Starter：$49/月</li><li>Advanced：$249/月</li><li>Enterprise：$1,000+/月</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">目标用户</div>
+        <p class="card-scenario">中大型企业销售与市场运营团队</p>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">优缺点</div>
+        <div class="pros-cons">
+          <div class="pro">
+            <div class="label">✓ 优点</div>
+            <div>Workflow 自动化强大</div>
+            <div>CRM 深度集成</div>
+          </div>
+          <div class="con">
+            <div class="label">✗ 缺点</div>
+            <div>已远离纯文案工具</div>
+            <div>企业级定价门槛高</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">适用场景</div>
+        <p class="card-scenario">销售自动化、CRM 数据丰富、批量邮件外发、GTM 流程自动化</p>
+      </div>
+    </div>
+
+    <!-- Card 4: Writesonic -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🚀</div>
+        <div class="card-name">Writesonic</div>
+      </div>
+      <p class="card-desc">集 AI 内容生成、SEO 优化与 GEO 追踪于一体的内容平台，性价比突出。</p>
+
+      <div class="card-section">
+        <div class="card-label">核心功能</div>
+        <ul class="card-list">
+          <li>AI 文章生成 6.0</li><li>Chatsonic 对话</li><li>GEO 品牌可见性追踪</li><li>SEO 优化套件</li><li>100+ 内容模板</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">定价方案</div>
+        <ul class="card-list">
+          <li>Free：$0（10,000 词/月）</li><li>Individual：$16/月</li><li>Lite：$39/月</li><li>Standard：$79/月</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">目标用户</div>
+        <p class="card-scenario">SEO 内容团队、个人博主、预算有限的写作者</p>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">优缺点</div>
+        <div class="pros-cons">
+          <div class="pro">
+            <div class="label">✓ 优点</div>
+            <div>性价比极高（$16/月无限词）</div>
+            <div>GEO 追踪为独特差异化功能</div>
+          </div>
+          <div class="con">
+            <div class="label">✗ 缺点</div>
+            <div>内容需人工润色</div>
+            <div>品牌声音不如 Jasper</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">适用场景</div>
+        <p class="card-scenario">SEO 博客批量生产、AI 搜索引擎优化、预算有限的内容团队</p>
+      </div>
+    </div>
+
+    <!-- Card 5: Grammarly -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">✨</div>
+        <div class="card-name">Grammarly</div>
+      </div>
+      <p class="card-desc">全球领先的 AI 英语写作助手，提供实时语法检查、语气调整与风格优化。</p>
+
+      <div class="card-section">
+        <div class="card-label">核心功能</div>
+        <ul class="card-list">
+          <li>实时语法检查</li><li>语气检测调整</li><li>全句重写</li><li>抄袭检测</li><li>GrammarlyGO 生成式 AI</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">定价方案</div>
+        <ul class="card-list">
+          <li>Free：$0（100 次 AI 提示/月）</li><li>Pro：$12/月</li><li>Enterprise：$15/用户/月</li>
+          <li>Business：$15/用户/月</li>
+        </ul>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">目标用户</div>
+        <p class="card-scenario">英语写作者、学生、商务人士、非英语母语者</p>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">优缺点</div>
+        <div class="pros-cons">
+          <div class="pro">
+            <div class="label">✓ 优点</div>
+            <div>语法准确率 93-98% 行业最高</div>
+            <div>跨平台无缝覆盖</div>
+          </div>
+          <div class="con">
+            <div class="label">✗ 缺点</div>
+            <div>仅支持英语</div>
+            <div>长文生成不如 ChatGPT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-label">适用场景</div>
+        <p class="card-scenario">学术论文润色、商务邮件、日常英语写作纠错、品牌风格一致性校对</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====== Footer ====== -->
+<footer class="footer">
+  <p>AI Writing Tools 竞品横评 本项目由陈子君独立完成 &copy; 2025 &mdash; 数据来源：各产品官网及公开评测，仅供参考</p>
+</footer>
+
+</body>
+</html>
